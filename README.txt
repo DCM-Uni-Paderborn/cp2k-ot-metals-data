@@ -1,8 +1,21 @@
-ORBITAL TRANSFORMATION FOR METALS: REPRODUCIBILITY MATERIALS
+ORBITAL TRANSFORMATION FOR METALS IN CP2K
 
-This repository separates independent matrix verification, new archived
-CP2K calculations, and historical transcriptions. It accompanies the
-metallic-OT manuscript and its supporting-information document.
+Reproducibility materials for the article "Orbital transformation for
+metals: coupled finite-temperature free-energy minimization in CP2K"
+and its supporting information.
+
+PUBLIC DATASET
+
+The citable cumulative release is validation-2026-10-19:
+https://github.com/DCM-Uni-Paderborn/cp2k-ot-metals-data/releases/tag/validation-2026-10-19
+
+It contains the common-source electronic-structure campaign, independent
+finite-matrix verification, and eleven additional canonical-density,
+recovery-policy, and eight-atom Al controls. The earlier release remains
+available unchanged. Repository documentation may be clarified after a
+release without changing its frozen numerical archive.
+
+CONTENTS AND REPRODUCTION
 
 verify_derivatives.py reproduces the fixed-number, complex-rotation,
 projector, and frozen-Hamiltonian curvature checks. It does not call CP2K.
@@ -23,26 +36,31 @@ historical traceability. They are not newly reproduced measurements and
 are not the source of the replacement publication tables. The old
 convergence-plot.tex represents those historical records only.
 
-coverage.json distinguishes the evidence and remaining release conditions.
+coverage.json describes the numerical coverage and its limitations.
 SHA256SUMS.json checks deposited-file integrity. After inspecting a data
 update, regenerate the checksums with prepare_archive.py and verify them
 with verify_archive.py. Regeneration does not approve the scientific
 interpretation or author declarations.
 
-The versioned public dataset is validation-2026-10-18:
-https://github.com/DCM-Uni-Paderborn/cp2k-ot-metals-data/releases/tag/validation-2026-10-18
-Its checksummed archive contains numerical evidence and reproduction
-materials, not an author-approved manuscript. No DOI is claimed.
-Credentials, correspondence, local author notes, and unrelated development
-files are excluded. Publication of the dataset does not imply approval of
-an article or its author declarations.
+The checksum manifest describes the deposited file versions. Verify a
+downloaded archive before regenerating its contents, because numerical
+libraries and rendering tools can produce different output bytes.
 
 stationarity-20261019/ supplements the frozen campaign with independent
 canonical-density checks, a matched eight-atom Al calculation, and a
 metric-independent recovery-policy control. The baseline negative result
 is retained. Its README.txt distinguishes the two executable patches and
 the limited scope of the additional measurements. The cumulative follow-up
-release is validation-2026-10-19; the earlier release remains immutable.
+release is linked above. The original campaign contains 145 cases and
+152 retained attempts. No incomplete solve is treated as a converged
+physical endpoint. The comparisons do not establish converged material
+properties, universal acceleration, or long-time dynamical stability.
+
+CITATION AND LICENSING
+
+DCM-Uni-Paderborn, Reproducibility materials and validation data for orbital
+transformation for metals in CP2K, validation-2026-10-19 (2026).
+Use the release URL above. No DOI is claimed.
 
 CP2K-derived inputs, numerical data definitions, and source patches retain
 their upstream licensing. The CP2K license text is included as
