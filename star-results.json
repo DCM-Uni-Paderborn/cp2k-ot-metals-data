@@ -1,0 +1,14 @@
+{
+  "multiplicities": [
+    8,
+    6,
+    12,
+    1
+  ],
+  "pairs": 32,
+  "step": 0.0009765625,
+  "max_work_error": 1.8041124150158794e-16,
+  "max_reciprocity_error": 2.0122792321330962e-16,
+  "max_finite_difference_error": 5.4886650779906176e-14,
+  "max_single_member_defect": 0.4443306034817239
+}

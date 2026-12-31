@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "date": "2026-10-19",
+  "date": "2026-12-31",
   "publication_ready": true,
   "publication_scope": "Verified dataset only, not manuscript or author approval",
-  "release": "validation-2026-10-19",
+  "release": "validation-2026-12-31",
   "public_release_authorized": true,
   "matrix_experiment": {
     "status": "reproduced",
@@ -28,10 +28,10 @@
     ],
     "scope": "Matched compact solver tests, not converged materials predictions"
   },
-  "historical_records": {
-    "source": "recorded-results.json",
-    "status": "transcriptions_not_used_for_replacement_tables",
-    "raw_evidence_complete": false
+  "star_adjoint": {
+    "source": "verify_star.py",
+    "results": "star-results.json",
+    "scope": "Al mesh multiplicities from the archived CP2K runs, synthetic two-spin density and kernel"
   },
   "stationarity_controls": {
     "root": "stationarity-20261019",

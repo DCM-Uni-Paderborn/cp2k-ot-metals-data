@@ -6,10 +6,9 @@ semantics, and individual calculations. The data repository supplies the
 complete scientific inputs and outputs, build provenance, analysis code,
 independent matrix verification, and editable figures.
 
-The independent matrix experiment and CP2K calculations are different
-kinds of evidence. Matrix checks do not validate a self-consistent Hxc
-kernel by themselves. Historical transcriptions are not a substitute for
-raw electronic-structure data and are not used for the new tables.
+The independent matrix experiments include a star-adjoint check on the
+archived Al quadrature. Its synthetic spin kernel tests reciprocity,
+not the accuracy of the self-consistent CP2K kernel.
 
 Reproduction instructions are in README.txt and validation-20261018/README.txt.
 The source pin and exact dependency/input versions are in machine-readable

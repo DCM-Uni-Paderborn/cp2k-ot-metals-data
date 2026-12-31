@@ -6,14 +6,14 @@ and its supporting information.
 
 PUBLIC DATASET
 
-The citable cumulative release is validation-2026-10-19:
-https://github.com/DCM-Uni-Paderborn/cp2k-ot-metals-data/releases/tag/validation-2026-10-19
+The citable cumulative release is validation-2026-12-31:
+https://github.com/DCM-Uni-Paderborn/cp2k-ot-metals-data/releases/tag/validation-2026-12-31
 
 It contains the common-source electronic-structure campaign, independent
 finite-matrix verification, and eleven additional canonical-density,
-recovery-policy, and eight-atom Al controls. The earlier release remains
-available unchanged. Repository documentation may be clarified after a
-release without changing its frozen numerical archive.
+recovery-policy, and eight-atom Al controls. This release adds the symmetry-star adjoint
+check and corrects the Al table label. No CP2K energies or timings changed.
+Earlier releases remain available unchanged.
 
 CONTENTS AND REPRODUCTION
 
@@ -23,6 +23,14 @@ requirements.txt pins the numerical environment. Run in an isolated venv:
   python3 -m venv .venv
   .venv/bin/pip install -r requirements.txt
   .venv/bin/python verify_derivatives.py
+  .venv/bin/python verify_star.py
+
+verify_star.py reads the two archived Al quadratures. The legacy input
+label al-canonical-full denotes 14 representatives (13 opposite pairs
+and Gamma), not 27 independent points. The script reconstructs the four
+spatial stars and tests the density adjoint with a synthetic two-spin
+quadratic functional. The single-member control deliberately ignores
+the other members. These are algebraic checks, not CP2K solver timings.
 
 validation-20261018/ contains complete physical inputs, raw outputs,
 model definitions, source/build provenance, and the analysis code for the
@@ -30,11 +38,6 @@ new common-source campaign. Its README.txt explains model generation,
 separate executable configurations, failures, and reproduction. Run:
   .venv/bin/python validation-20261018/analyze.py
   .venv/bin/python validation-20261018/write_tables.py
-
-recorded-results.json retains earlier numerical transcriptions for
-historical traceability. They are not newly reproduced measurements and
-are not the source of the replacement publication tables. The old
-convergence-plot.tex represents those historical records only.
 
 coverage.json describes the numerical coverage and its limitations.
 SHA256SUMS.json checks deposited-file integrity. After inspecting a data
@@ -59,7 +62,7 @@ properties, universal acceleration, or long-time dynamical stability.
 CITATION AND LICENSING
 
 DCM-Uni-Paderborn, Reproducibility materials and validation data for orbital
-transformation for metals in CP2K, validation-2026-10-19 (2026).
+transformation for metals in CP2K, validation-2026-12-31 (2026).
 Use the release URL above. No DOI is claimed.
 
 CP2K-derived inputs, numerical data definitions, and source patches retain

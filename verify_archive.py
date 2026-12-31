@@ -11,6 +11,11 @@ for name, expected in checksums.items():
     path = ROOT / name
     assert path.is_file(), f"Missing archive member: {name}"
     assert hashlib.sha256(path.read_bytes()).hexdigest() == expected, name
+star = json.loads((ROOT / "star-results.json").read_text())
+assert star["multiplicities"] == [8, 6, 12, 1] and star["pairs"] == 32
+assert star["max_work_error"] < 1e-13 and star["max_reciprocity_error"] < 1e-13
+assert star["max_finite_difference_error"] < 1e-10
+assert star["max_single_member_defect"] > 1e-3
 model = json.loads((ROOT / "derivative-results.json").read_text())
 for key in ("number_error", "constant_energy_gauge_error",
             "projector_trace_response_error", "basis_gauge_cancellation_error",

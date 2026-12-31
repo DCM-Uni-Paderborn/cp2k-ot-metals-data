@@ -69,7 +69,7 @@ def write(output):
     (target / "validation-endpoint-table.tex").write_text("\n".join(lines) + "\n")
     lines = [r"\begin{tabular}{lrrrr}\toprule",
              r"Quadrature & Points & $N$ & $-TS$ / Ha & $\Acal$ / Ha\\\midrule"]
-    for name, label in (("al-canonical-full", "Full mesh"),
+    for name, label in (("al-canonical-full", "Opposite pairs"),
                         ("al-canonical-reduced", "Spatially reduced")):
         row = rows.get(name)
         if row and row.get("converged"):
